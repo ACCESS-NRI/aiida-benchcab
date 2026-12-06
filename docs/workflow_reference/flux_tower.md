@@ -54,6 +54,13 @@ experiments.
    :module: aiida_benchcab.models.cable.workflows
 ```
 
+#### Default science configurations
+
+```{eval-rst}
+.. aiida-benchcab-default-science-config:: benchcab.flux_tower.cable
+```
+
+
 ### SVS
 
 ```{eval-rst}
