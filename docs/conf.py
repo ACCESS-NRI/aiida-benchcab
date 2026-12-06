@@ -6,7 +6,9 @@
 import datetime
 import pathlib
 import sys
+import yaml
 
+import docutils
 import aiida
 import aiida.storage.sqlite_temp
 
@@ -50,3 +52,25 @@ html_theme_options = {
     "github_user": "ACCESS-NRI",
     "github_repo": "aiida-benchcab",
 }
+
+
+class DefaultScienceConfigDirective(docutils.parsers.rst.Directive):
+
+    required_arguments = 1
+
+    def run(self):
+        workflow_plugin = self.arguments[0]
+        process_class = aiida.plugins.WorkflowFactory(workflow_plugin)
+
+        formatted_code = yaml.dump(process_class.default_science_configurations)
+
+        literal = docutils.nodes.literal_block(formatted_code, formatted_code)
+        literal["language"] = "yaml"
+
+        return [literal]
+
+
+def setup(app):
+    app.add_directive(
+        "aiida-benchcab-default-science-config", DefaultScienceConfigDirective
+    )

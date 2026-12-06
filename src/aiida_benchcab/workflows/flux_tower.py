@@ -25,12 +25,20 @@ class FluxTowerBaseWorkChain(aiida.engine.WorkChain, abc.ABC):
         ("model_profile_id", str),
     ]
 
+    _optional_attributes = [
+        ("default_science_configurations", dict),
+    ]
+
     __doc__ += (
         " In addition to the standard AiiDA constructs, implementations of this "
         "workflow must define class attributes: "
         + ", ".join(f"'{attr_name}'" for attr_name, _ in _required_attributes)
+        + ", and optionally: "
+        + ", ".join(f"'{attr_name}'" for attr_name, _ in _optional_attributes)
         + "."
     )
+
+    default_science_configurations = {"S0: {}"}
 
     def __init_subclass__(cls, **kwargs):
         super().__init_subclass__(**kwargs)
@@ -536,7 +544,7 @@ class FluxTowerWorkChain(aiida.engine.WorkChain):
         self.ctx.default_inputs = self.inputs.model_inputs.get("defaults", {})
         self.ctx.realisations = self.inputs.model_inputs.get("realisations", {"R0": {}})
         self.ctx.science_configurations = self.inputs.model_inputs.get(
-            "science_configurations", {"S0": {}}
+            "science_configurations", process_class.default_science_configurations
         )
         for site_code, site_forcing_file in self.ctx.site_inputs:
             for realisation_id, realisation_spec in self.ctx.realisations.items():

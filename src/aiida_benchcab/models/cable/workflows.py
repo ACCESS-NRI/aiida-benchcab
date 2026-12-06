@@ -43,6 +43,57 @@ class CableFluxTowerWorkChain(aiida_benchcab.workflows.FluxTowerBaseWorkChain):
     # https://modelevaluation.org/model/display/nFcjg4qqHGPkB9sqE
     model_profile_id = "nFcjg4qqHGPkB9sqE"
 
+    default_science_configurations = {
+        "S0": {
+            "cable_calculation": {
+                "cable_namelist_patch": {
+                    "cable": {
+                        "cable_user": {
+                            "GS_SWITCH": "medlyn",
+                            "FWSOIL_SWITCH": "Haverd2013",
+                        }
+                    }
+                }
+            }
+        },
+        "S1": {
+            "cable_calculation": {
+                "cable_namelist_patch": {
+                    "cable": {
+                        "cable_user": {
+                            "GS_SWITCH": "leuning",
+                            "FWSOIL_SWITCH": "Haverd2013",
+                        }
+                    }
+                }
+            }
+        },
+        "S2": {
+            "cable_calculation": {
+                "cable_namelist_patch": {
+                    "cable": {
+                        "cable_user": {
+                            "GS_SWITCH": "medlyn",
+                            "FWSOIL_SWITCH": "standard",
+                        }
+                    }
+                }
+            }
+        },
+        "S3": {
+            "cable_calculation": {
+                "cable_namelist_patch": {
+                    "cable": {
+                        "cable_user": {
+                            "GS_SWITCH": "leuning",
+                            "FWSOIL_SWITCH": "standard",
+                        }
+                    }
+                }
+            }
+        },
+    }
+
     _cable_default_repo_url = "https://github.com/CABLE-LSM/CABLE.git"
 
     @classmethod
